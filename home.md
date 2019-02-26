@@ -42,21 +42,21 @@ Unless explicitly stated otherwise, all Baloo sources are distributed under the 
 # Advanced features
 
 ### Functionalities
-- [Interference detection](Features/feat-interference-detect)
-- [Advanced state machine](Features/feat-adv-state-machine)
-- [Switching between primitives](Features/feat-switching-primitives)
+- [Interference detection](feat-interference-detect)
+- [Advanced state machine](feat-adv-state-machine)
+- [Switching between primitives](feat-switching-primitives)
 
 ### Scheduling 
-- [Contention slots](Features/feat-contention-slots)
-- [Per-slot configuration](Features/feat-slot-config)
-- [Static control](Features/feat-static-control)
-- [Slot- and round-skipping](Features/feat-slot-skipping)
-- [Slot repeat](Features/feat-slot-repeat)
+- [Contention slots](feat-contention-slots)
+- [Per-slot configuration](feat-slot-config)
+- [Static control](feat-static-control)
+- [Slot- and round-skipping](feat-slot-skipping)
+- [Slot repeat](feat-slot-repeat)
 
 ### Radio settings
 
-- [Channel hopping](Features/feat-channel-hopping)
-- [Transmit power setting](Features/feat-TX-power)
+- [Channel hopping](feat-channel-hopping)
+- [Transmit power setting](feat-TX-power)
 
 # Platform, primitives, and network stacks
 
@@ -65,18 +65,18 @@ The richness of the Baloo framework lies in the variety of [embedded platforms](
 Baloo is meant to live and expend! If you are interested in adding your own platforms, primitives, or stacks, don't hesitate to [get in touch!](mailto:jacobr@ethz.ch)
 
 ### Supported Platforms
-- [sky: Tmote Sky / TelosB](Platform/platform-sky)
-- [dpp-cc430: TI CC430 SoC](Platform/platform-dpp-cc430)
+- [sky: Tmote Sky / TelosB](platform-sky)
+- [dpp-cc430: TI CC430 SoC](platform-dpp-cc430)
 
 ### Supported Primitives
-- [Glossy](Primitive/primitive-glossy)
-- [Chaos](Primitive/primitive-chaos)
-- [Strobing](Primitive/primitive-strobing)
+- [Glossy](primitive-glossy)
+- [Chaos](primitive-chaos)
+- [Strobing](primitive-strobing)
 
 ### Available network stacks
-- [Low-power Wireless Bus](Stacks/stack-LWB)
-- [Crystal](Stacks/stack-Crystal)
-- [Sleeping Beauty](Stacks/stack-SleepingBeauty)
+- [Low-power Wireless Bus](stack-LWB)
+- [Crystal](stack-Crystal)
+- [Sleeping Beauty](stack-SleepingBeauty)
 
 # Future developments
 - [Porting Baloo](Baloo-port)
