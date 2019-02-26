@@ -7,4 +7,4 @@
 
 
 ---
-Next > [Baloo - Debugging common problems](/Baloo/Baloo-debugging)
+Next > [Baloo - Debugging common problems](Baloo-debugging)

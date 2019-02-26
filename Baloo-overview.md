@@ -6,7 +6,8 @@ Baloo is a flexible framework designed to harness the potential of the Synchrono
 
 Experience has shown that the design of network stacks based on ST is difficult and error-prone (in part) due to the extreme timing sensitivity of the execution of the underlying ST primitives (i.e., protocols like Glossy). This lead to monolitic stacks, where the LINK and NET layers tend to be tightly coupled.
 
-![A traditional ST-based network stack][stack_mono]
+
+[[/0_Ressources/stack_baloo.png|alt=A traditional ST-based network stack]]
 > The traditional ST-based network stack tends to exhibit strong dependency between the NET and the LINK layers.
 
 The essential idea of Baloo is facilitate the design of the NET layer protocol   by breaking this coupling. To do so, Baloo separes the implementation of the NET layer protocol into two parts. A generic _middleware layer_ is added in the stack to create an interface with the LINK layer. This middleware is responsible for the organization of communication and the execution of the ST primitives at the LINK layer.
@@ -59,4 +60,4 @@ The middleware in Baloo can be configured to poll a given processe bedore (pre-p
 More details about these processes and their intended usage is discussed in detail in the [Pre- and Post-Processes](Baloo-pre-post-processes) page.
 
 ---
-Next > [Baloo - Program flow](/Baloo/Baloo-program-flow)
+Next > [Baloo - Program flow](Baloo-program-flow)

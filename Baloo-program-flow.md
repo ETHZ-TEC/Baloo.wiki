@@ -104,4 +104,4 @@ We describe below the program flow of the `baloo-minimal` example, which is a ty
 
 
 ---
-Next > [Baloo - Control Packet](/Baloo/Baloo-control-packet)
+Next > [Baloo - Control Packet](Baloo-control-packet)

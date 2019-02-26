@@ -72,4 +72,4 @@ typedef struct __attribute__((packed)) gmw_control {
 
 
 ---
-Next > [Baloo - State-machine](/Baloo/Baloo-state-machine)
+Next > [Baloo - State-machine](Baloo-state-machine)

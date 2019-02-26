@@ -7,4 +7,4 @@
 
 
 ---
-Next > [Baloo - Time scales](/Baloo/Baloo-Time-Scales)
+Next > [Baloo - Time scales](Baloo-Time-Scales)
