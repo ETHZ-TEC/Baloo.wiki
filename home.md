@@ -30,54 +30,54 @@ Unless explicitly stated otherwise, all Baloo sources are distributed under the 
 - [Build and run your first network stack](/Baloo/Baloo-build-and-run)
 
 # Programming with Baloo
-- [Overview of Baloo](/Baloo/Baloo-overview)
-- [Program flow](/Baloo/Baloo-program-flow)
-- [Control packet](/Baloo/Baloo-control-packet)
-- [State-machine](/Baloo/Baloo-state-machine)
-- [Callback functions](/Baloo/Baloo-callbacks)
-- [Pre- and Post-Processes](/Baloo/Baloo-pre-post-processes)
-- [Time scales](/Baloo/Baloo-Time-Scales)
-- [Debugging common problems](/Baloo/Baloo-debugging)
+- [Overview of Baloo](Baloo/Baloo-overview)
+- [Program flow](Baloo/Baloo-program-flow)
+- [Control packet](Baloo/Baloo-control-packet)
+- [State-machine](Baloo/Baloo-state-machine)
+- [Callback functions](Baloo/Baloo-callbacks)
+- [Pre- and Post-Processes](Baloo/Baloo-pre-post-processes)
+- [Time scales](Baloo/Baloo-Time-Scales)
+- [Debugging common problems](Baloo/Baloo-debugging)
 
 # Advanced features
 
 ### Functionalities
-- [Interference detection](/Features/feat-interference-detect)
-- [Advanced state machine](/Features/feat-adv-state-machine)
-- [Switching between primitives](/Features/feat-switching-primitives)
+- [Interference detection](Features/feat-interference-detect)
+- [Advanced state machine](Features/feat-adv-state-machine)
+- [Switching between primitives](Features/feat-switching-primitives)
 
 ### Scheduling 
-- [Contention slots](/Features/feat-contention-slots)
-- [Per-slot configuration](/Features/feat-slot-config)
-- [Static control](/Features/feat-static-control)
-- [Slot- and round-skipping](/Features/feat-slot-skipping)
-- [Slot repeat](/Features/feat-slot-repeat)
+- [Contention slots](Features/feat-contention-slots)
+- [Per-slot configuration](Features/feat-slot-config)
+- [Static control](Features/feat-static-control)
+- [Slot- and round-skipping](Features/feat-slot-skipping)
+- [Slot repeat](Features/feat-slot-repeat)
 
 ### Radio settings
 
-- [Channel hopping](/Features/feat-channel-hopping)
-- [Transmit power setting](/Features/feat-TX-power)
+- [Channel hopping](Features/feat-channel-hopping)
+- [Transmit power setting](Features/feat-TX-power)
 
 # Platform, primitives, and network stacks
 
 The richness of the Baloo framework lies in the variety of [embedded platforms](#Supported-platforms) and [synchronous transmission primitives](#Supported-primitives) supported. Using those, a range of [network stacks](#Available-network-stacks) have been implemented and made available.
 
-Baloo is meant to live and expend! If you are interested in adding your own platforms, primitives, or stacks, don't hesitate to [get in touch!](mailto:jacobr@ethz.ch
+Baloo is meant to live and expend! If you are interested in adding your own platforms, primitives, or stacks, don't hesitate to [get in touch!](mailto:jacobr@ethz.ch)
 
 ### Supported Platforms
-- [sky: Tmote Sky / TelosB](/Platform/platform-sky)
-- [dpp-cc430: TI CC430 SoC](/Platform/platform-dpp-cc430)
+- [sky: Tmote Sky / TelosB](Platform/platform-sky)
+- [dpp-cc430: TI CC430 SoC](Platform/platform-dpp-cc430)
 
 ### Supported Primitives
-- [Glossy](/Primitive/primitive-glossy)
-- [Chaos](/Primitive/primitive-chaos)
-- [Strobing](/Primitive/primitive-strobing)
+- [Glossy](Primitive/primitive-glossy)
+- [Chaos](Primitive/primitive-chaos)
+- [Strobing](Primitive/primitive-strobing)
 
 ### Available network stacks
-- [Low-power Wireless Bus](/Stacks/stack-LWB)
-- [Crystal](/Stacks/stack-Crystal)
-- [Sleeping Beauty](/Stacks/stack-SleepingBeauty)
+- [Low-power Wireless Bus](Stacks/stack-LWB)
+- [Crystal](Stacks/stack-Crystal)
+- [Sleeping Beauty](Stacks/stack-SleepingBeauty)
 
 # Future developments
-- [Porting Baloo](/Baloo/Baloo-port)
-- [Work-in-progress](/Baloo/Baloo-wip)
+- [Porting Baloo](Baloo/Baloo-port)
+- [Work-in-progress](Baloo/Baloo-wip)
