@@ -27,17 +27,17 @@ Unless explicitly stated otherwise, all Baloo sources are distributed under the 
 
 # Getting started
 - [Setting up Contiki-NG](Contiki-install)
-- [Build and run your first network stack](Baloo/Baloo-build-and-run)
+- [Build and run your first network stack](Baloo-build-and-run)
 
 # Programming with Baloo
-- [Overview of Baloo](Baloo/Baloo-overview)
-- [Program flow](Baloo/Baloo-program-flow)
-- [Control packet](Baloo/Baloo-control-packet)
-- [State-machine](Baloo/Baloo-state-machine)
-- [Callback functions](Baloo/Baloo-callbacks)
-- [Pre- and Post-Processes](Baloo/Baloo-pre-post-processes)
-- [Time scales](Baloo/Baloo-Time-Scales)
-- [Debugging common problems](Baloo/Baloo-debugging)
+- [Overview of Baloo](Baloo-overview)
+- [Program flow](Baloo-program-flow)
+- [Control packet](Baloo-control-packet)
+- [State-machine](Baloo-state-machine)
+- [Callback functions](Baloo-callbacks)
+- [Pre- and Post-Processes](Baloo-pre-post-processes)
+- [Time scales](Baloo-Time-Scales)
+- [Debugging common problems](Baloo-debugging)
 
 # Advanced features
 
@@ -79,5 +79,5 @@ Baloo is meant to live and expend! If you are interested in adding your own plat
 - [Sleeping Beauty](Stacks/stack-SleepingBeauty)
 
 # Future developments
-- [Porting Baloo](Baloo/Baloo-port)
-- [Work-in-progress](Baloo/Baloo-wip)
+- [Porting Baloo](Baloo-port)
+- [Work-in-progress](Baloo-wip)
