@@ -1,1 +1,1 @@
-[Baloo - Home](/)
+[Baloo - Home](https://github.com/ETHZ-TEC/Baloo/wiki/)
