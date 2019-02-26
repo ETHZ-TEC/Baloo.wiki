@@ -22,12 +22,12 @@ Unless explicitly stated otherwise, all Baloo sources are distributed under the 
 > This repository contains an implementation of Baloo using the [Contiki-NG](http://contiki-ng.org/) operating system. Minor modifications of the original OS code where made. See the [list of modified files](Contiki-change-files-log) (and rational for changes, whenever appropriate).
 
 ## Online presence
-* GitHub repository   [github.com/ETHZ-TEC/Baloo](https://github.com/ETHZ-TEC/Baloo)
-* Project webpage [www.romainjacob.net/baloo/](http://www.romainjacob.net/research/baloo/)
+* [GitHub repository](https://github.com/ETHZ-TEC/Baloo)
+* [Project webpage](http://www.romainjacob.net/research/baloo/)
 
 # Getting started
 - [Setting up Contiki-NG](Contiki-install)
-- [Build and run your first network stack](/Baloo/Baloo-build-and-run)
+- [Build and run your first network stack](Baloo/Baloo-build-and-run.md)
 
 # Programming with Baloo
 - [Overview of Baloo](Baloo/Baloo-overview)
