@@ -13,7 +13,6 @@ Experience has shown that the design of network stacks based on ST is difficult 
 The essential idea of Baloo is facilitate the design of the NET layer protocol   by breaking this coupling. To do so, Baloo separes the implementation of the NET layer protocol into two parts. A generic _middleware layer_ is added in the stack to create an interface with the LINK layer. This middleware is responsible for the organization of communication and the execution of the ST primitives at the LINK layer.
 
 [[/0_Ressources/stack_mono.png|alt=The network stack framework of Baloo]]
-![The network stack framework of Baloo][stack_baloo]
 > The Baloo stack adds a middleware layer that simplies the implementation of the protocol logic of the NET layer.
 
 ### 2. Round-based communication

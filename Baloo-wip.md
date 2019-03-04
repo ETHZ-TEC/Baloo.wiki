@@ -11,7 +11,6 @@
 - [ ] Restructuring of /arch/
 - [ ] Modify schedule.n_slots
 - [ ] Documentation!
-- [x] Renaming Glossy -> Primitive
 - [ ] Flexible logging
 - [ ] Debugging and testing
 - [ ] Complete and commented list of the GMW macros
@@ -23,7 +22,6 @@
 - [ ] Round start and end time
 - [ ] Reduce node ID to one Byte
 - [ ] Dynamically changing the host
-- [ ] Update leading files comments
 
 ---
 
@@ -41,10 +39,6 @@ It would be good to modify the definition of schedule.n_slots with the specific 
 ### Documentation!
 
 All the main features of the Baloo should be properly documented... That includes how to use enable them (correct set of defines) and how to use them (what to you have to do in the callbacks).
-
-### Renaming Glossy -> Primitive
-
-A bit everywhere in the code, we used glossy when it used to be the only primitive. Should be renamed.
 
 ### Flexible logging
 
@@ -82,7 +76,6 @@ It is important to clarify (and document) what is considered as being the 'start
 
 The middleware currently contains both `t_start` and `start_of_next_round`. This is yet unclear why we have the two. This should be changed, or at least clearly explained in the code and the documentation.
 
-
 ### Update the build structure
 
 Ideally, it should be possible to `make` the a Baloo project from the top-level directory. Select the platform, board, project, and go.  
@@ -95,7 +88,3 @@ Possibly, a define could be used in case we need more than 255 unique node IDs. 
 ### Dynamically changing the host
 
 This needs to be thought through: it will maybe require to pause and resume the execution of the middleware. Plus, the HOST_ID needs to become a variable. 
-
-### Update leading files comments
-
-Authors and file descriptions must be updated a bit everywhere before public release

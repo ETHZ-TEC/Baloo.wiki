@@ -26,32 +26,36 @@ The control packet structure (type `gmw_control_t`) is composed of up to 6 secti
 
 Let's got through each section and describe their intended purpose. All type definitions and the field usages are implemented and documented in `os/net/mac/gmw/gmw-types.h`
 
-## 1. The _schedule_ section
+## 1. The schedule section
 
 The schedule section (a struct with type `gmw_schedule_t`) contains generic information about the round schedule, as illustrated below.
 
-![The schedule section of the Baloo control structure](/0_Ressources/gmw_control_t.png)
+[[/0_Ressources/gmw_control_t.png|alt=The schedule section of the Baloo control structure]]
 
-The `time` and `period` fields contain respectively hold the absolute network time and the time interval until the next round. Both variable are expressed as multiple of the same time base (see more details about [different time scales in Baloo](/Baloo/Baloo-Time-Scales)).
+The `time` and `period` fields contain respectively hold the absolute network time and the time interval until the next round. Both variable are expressed as multiple of the same time base (see more details about [different time scales in Baloo](/Baloo-Time-Scales)).
 
 The `time` is **not used by the middleware** to schedule communication in Baloo: Everything is organised based on the relative time from a previous round. In other words, the middleware schedule a future round based on the start time of the current round and the `period` contained in the schedule. 
 
 The `time` field is included in the schedule structure mostly for timestamping purposes (e.g., in a data collection scenario, distributed nodes may use the global time information to timestamp their sensor readings). It is not necessary to the correct behavior of Baloo.
 
-The `n_slots` fields plays has a double role. By default, the schedule is the only compulsory section sent in the control packet (except when using the [static control](/Features/feat-static-control) feature). The three most significant bits of the `n_slots` field are flags that announce which other sections should be included.
+The `n_slots` fields plays has a double role. By default, the schedule is the only compulsory section sent in the control packet (except when using the [static control](/feat-static-control) feature). The three most significant bits of the `n_slots` field are flags that announce which other sections should be included.
 
-![Details of the n_slots field in the schedule section](/0_Ressources/gmw_n_slots.png)
+[[/0_Ressources/gmw_n_slots.png|alt=Details of the n_slots field in the schedule section]]
 
 - If bit 15 is set, the [configuration](#The-configuration-section) section is included in the control packet,
-- If bit 14 is set, the per-slot configuration section and the slot time array are included in the control packet,
-- If bit 13 is set, the user byte section is included in the control packet.
+- If bit 14 is set, the [per-slot configuration](#The-slot-configuration-section) section and the slot time array are included in the control packet,
+- If bit 13 is set, the [user byte](#The-user-bytes-section) section is included in the control packet.
 
 The rest of the bits are used to encode the number of slots in the current round (from 0 to a theoretical maximum of 8191 slots).
 
-The `slot` array contains the slot assignment for the round; that is, which node is set as _initiator_ for each slot. This array is sized based on the `GMW_CONF_MAX_SLOTS` macro, which the user can set freely (as long as the control information to send still fits in one packet - read more about this in the [static control](/Features/feat-static-control) feature page).
+The `slot` array contains the slot assignment for the round; that is, which node is set as _initiator_ for each slot. This array is sized based on the `GMW_CONF_MAX_SLOTS` macro, which the user can set freely (as long as the control information to send still fits in one packet - read more about this in the [static control](/feat-static-control) feature page).
 
 
-## 1. The _configuration_ section
+## 2. The configuration section
+## 3. The slot configuration section
+## 4. The slot time list section
+## 5. The user bytes section
+## 6. The magic number section
 
 ```
 typedef struct __attribute__((packed)) gmw_control {
