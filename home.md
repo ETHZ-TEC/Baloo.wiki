@@ -8,7 +8,7 @@ The general concept of Baloo and its working principles have been presented in t
 > *Synchronous Transmissions Made Easy: Design Your Network Stack with Baloo*  
 Romain Jacob, Jonas Bächli, Reto Da Forno, Lothar Thiele   
 Proceedings of the 2019 International Conference on Embedded Wireless Systems and Networks (EWSN) 2019.  
-[Direct Link](https://www.research-collection.ethz.ch/handle/20.500.11850/324254)
+[Direct Link](https://www.tik.ee.ethz.ch/file/1748865dff1db561fdc939086e4a55f3/paper.pdf)
 
 This wiki contains the detailed documentation of all Baloo mechanics and features, how they are implemented and how to use them for your own designs. In addition, the Baloo source files contain detailed Doxygen comments. The Doxygen documentation can be generated using the following commands
 ```
