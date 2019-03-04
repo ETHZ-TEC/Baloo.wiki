@@ -17,6 +17,7 @@
 
 ## Minor priority things
 
+- [ ] `channel_hopping_mode`
 - [ ] Compile-time check for invalid GMW settings
 - [ ] Enhancement of the Static feature
 - [ ] Round start and end time
@@ -61,6 +62,9 @@ Important to have a list of all macros that are candidates to be modified in the
 ---
 
 ## Minor priority things
+
+### `channel_hopping_mode`
+If and when we have primitives that support both channel-hopping and non-channel hopping modes, implement the `channel_hopping_mode` API in th config section.
 
 ### Compile-time check for invalid GMW settings
 To be more user-friendly, it would be good to have as many compile-time checks as possible to flag invalid configuration settings (e.g. a wrong RF channel being used, etc.).
