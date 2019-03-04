@@ -8,7 +8,12 @@ The general concept of Baloo and its working principles have been presented in t
 > *Synchronous Transmissions Made Easy: Design Your Network Stack with Baloo*  
 Romain Jacob, Jonas Bächli, Reto Da Forno, Lothar Thiele   
 Proceedings of the 2019 International Conference on Embedded Wireless Systems and Networks (EWSN) 2019.  
-[Direct Link](https://www.tik.ee.ethz.ch/file/1748865dff1db561fdc939086e4a55f3/paper.pdf)
+[PDF](https://www.research-collection.ethz.ch/handle/20.500.11850/324254)  
+[Presentation](https://www.research-collection.ethz.ch/handle/20.500.11850/328814)
+
+**Online presence**  
+* [GitHub repository](https://github.com/ETHZ-TEC/Baloo)
+* [Project webpage](http://www.romainjacob.net/research/baloo/)
 
 This wiki contains the detailed documentation of all Baloo mechanics and features, how they are implemented and how to use them for your own designs. In addition, the Baloo source files contain detailed Doxygen comments. The Doxygen documentation can be generated using the following commands
 ```
@@ -20,10 +25,6 @@ This generates the complete documentation for Contiki-NG. Documentation of Baloo
 Unless explicitly stated otherwise, all Baloo sources are distributed under the terms of the [3-clause BSD license](license). This license gives everyone the right to use and distribute the code, either in binary or source code format, as long as the copyright license is retained in the source code.
 
 > This repository contains an implementation of Baloo using the [Contiki-NG](http://contiki-ng.org/) operating system. Minor modifications of the original OS code where made. See the [list of modified files](Contiki-change-files-log) (and rational for changes, whenever appropriate).
-
-## Online presence
-* [GitHub repository](https://github.com/ETHZ-TEC/Baloo)
-* [Project webpage](http://www.romainjacob.net/research/baloo/)
 
 # Getting started
 - [Setting up Contiki-NG](Contiki-install)
