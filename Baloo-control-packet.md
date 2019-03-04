@@ -42,9 +42,9 @@ The `n_slots` fields plays has a double role. By default, the schedule is the on
 
 [[/0_Ressources/gmw_n_slots.png|alt=Details of the n_slots field in the schedule section]]
 
-- If bit 15 is set, the [configuration](#2.-the-configuration-section) section is included in the control packet,
-- If bit 14 is set, the [per-slot configuration](#3.-the-slot-configuration-section) section and the slot time array are included in the control packet,
-- If bit 13 is set, the [user byte](#5.-the-user-bytes-section) section is included in the control packet.
+- If bit 15 is set, the [configuration](#2-the-configuration-section) section is included in the control packet,
+- If bit 14 is set, the [per-slot configuration](#3-the-slot-configuration-section) section and the slot time array are included in the control packet,
+- If bit 13 is set, the [user byte](#5-the-user-bytes-section) section is included in the control packet.
 
 The rest of the bits are used to encode the number of slots in the current round (from 0 to a theoretical maximum of 8191 slots).
 
