@@ -80,5 +80,5 @@ Baloo is meant to live and expend! If you are interested in adding your own plat
 - [Sleeping Beauty](stack-SleepingBeauty)
 
 # Future developments
-- [Porting Baloo](Baloo-port)
+- [Porting Baloo](Baloo:-How-to-port)
 - [Work-in-progress](Baloo-wip)
