@@ -124,7 +124,7 @@ Unless configured otherwise, Baloo uses the `GMW_CONF_T_DATA` macro, which is se
 The slot time for the control packet is set independently using the `GMW_CONF_T_CONTROL` macro. By default, it is set to the minimal slot length for a regular Glossy flood to compute (see `gmw-conf.h` and/or the description of [Glossy](primitive-glossy)).
 
 [[/0_Ressources/gmw_gap_guard_slot_times.png|alt=Interplay of slot, guard, and gap times]]
-> The slot, gap, and guard times define when the different nodes start the execution of the different slots in the round.
+> The slot, gap, and guard times define when the different nodes start the execution of the different slots in the round. More details about all the timing settings can be found in the [Baloo's 's Time scales](/Baloo-Time-Scales) page.
 
 ## 3. The slot configuration section
 ## 4. The slot time list section
