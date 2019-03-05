@@ -1,4 +1,4 @@
-> Baloo uses the build and configuration systems of Contiki-NG. Some familiarity with the Contiki concepts is useful for understanding how to use (and develop with) Baloo. We refer un-experience readers to the Contiki-NG documentation.
+> Baloo uses the build and configuration systems of Contiki-NG. Some familiarity with the Contiki concepts is useful for understanding how to use (and develop with) Baloo. We refer un-experience readers to [the Contiki-NG documentation](https://github.com/contiki-ng/contiki-ng/wiki).
 
 ## Objective 
 Get familiar with the program flow of a Baloo application. The `baloo-minimal` application is taken as an example.

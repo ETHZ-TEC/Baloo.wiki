@@ -65,7 +65,7 @@ The configuration section (a struct with type `gmw_schedule_t`) contains global 
 [[/0_Ressources/gmw_config_t.png|alt=The schedule section of the Baloo control structure]]
 
 ### `n_retransmissions`
-Many synchronous transmission primitives retransmit multiple times the same packet during communication (see e.g., [Glossy](primitibe-glossy)). The number of retransmissions is a key parameter to trade reliability against energy consumption (which -roughly- grows linearly with the number of retransmissions).
+Many synchronous transmission primitives retransmit multiple times the same packet during communication (see e.g., [Glossy](primitive-glossy)). The number of retransmissions is a key parameter to trade reliability against energy consumption (which -roughly- grows linearly with the number of retransmissions).
 
 The `n_retransmissions` field let the user select the desired number of retransmissions for all the data slots in the round. Unless configured otherwise, Baloo uses the `GMW_CONF_TX_CNT_DATA` macro, which has a default value of 3.
 
