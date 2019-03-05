@@ -12,16 +12,16 @@ It is important to distinguish between the _**control structure**_ (containing a
 All nodes locally maintain a copy of theit own control structure, which is getting updated every time a new control packet is received (i.e., at the beginning of each round).
 
 The control packet structure (type `gmw_control_t`) is composed of up to 6 sections.  
-[1. The schedule section](1-the-schedule-section)  
-[2. The configuration section](2-the-configuration-section)  
-[3. The slot configuration section](3-the-slot-configuration-section)  
-[4. The slot time list section](4-the-slot-time-list-section)  
-[5. The user bytes section](5-the-user-bytes-section)  
-[6. The magic number section](6-the-magic-number-section)  
+[1. The schedule section](#1-the-schedule-section)  
+[2. The configuration section](#2-the-configuration-section)  
+[3. The slot configuration section](#3-the-slot-configuration-section)  
+[4. The slot time list section](#4-the-slot-time-list-section)  
+[5. The user bytes section](#5-the-user-bytes-section)  
+[6. The magic number section](#6-the-magic-number-section)  
 
 The rest of these page goes through each section in details and describes their intended purpose. 
 
-The [footprint of the control structure](control-structure-footprint) is provided at the end of this page (implemented and documented in `os/net/mac/gmw/gmw-types.h`).
+The [footprint of the control structure](#control-structure-footprint) is provided at the end of this page (implemented and documented in `os/net/mac/gmw/gmw-types.h`).
 ## 1. The schedule section
 
 The schedule section (a struct with type `gmw_schedule_t`) contains generic information about the round schedule, as illustrated below.
