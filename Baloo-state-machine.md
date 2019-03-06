@@ -18,7 +18,7 @@ There are three binary events associated with the (tentative) reception of a con
 
 The Baloo host is always in _Running_ state; It always knows what should be done, since it is the one making the decisions. All other nodes start in the _Bootstrapping_ state.
 
-In _Bootstrapping_, nodes listen for some time (based on the expected length of the control slot). If no packet is received, the middleware executes the `on_bootstrap_timeout()` callback which allows the user to add some delay before the middleware attempt to received a control packet again (read [more about Baloo's callbacks here](Baloo_callbacks)).
+In _Bootstrapping_, nodes listen for some time (based on the expected length of the control slot). If no packet is received, the middleware executes the `on_bootstrap_timeout()` callback which allows the user to add some delay before the middleware attempt to received a control packet again (read [more about Baloo's callbacks here](Baloo-callbacks)).
 
 
 As shown on the state machine, a node transition to the _Running_ state once it has received a valid control packet with a configuration section (as described [here](Baloo-control-packet#1-the-schedule-section), sending the configuration in the control packet is optional).
