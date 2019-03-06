@@ -30,14 +30,14 @@ The operation of Baloo relies on a central node, referred to as the _host_. The 
 
 The construction and usage of the control packet is discussed in detail in the [Control packet](Baloo-control-packet) page.
 
-### 4. Minimal state-machine
+### 4. Minimal state machine
 
 Baloo is very flexible: based on the information contained in the control packet, all communication rounds can be different and be updated at runtime by the host. This poses the problem of a node not correctly decoding a control packet thus having possibly outdated control information. 
 
-Consequently, Baloo adopts the following fail-safe mechanism: _a node does not participates in a communication round unless it correctly decodes the control packet_. This guarantees that, even in case of packet losses, a node will never disturb the execution of the rest of the network. For generality and simplicity, the middleware implements only a minimal state machine: A node is either in Bootstrapping, Suspended, or Running state. State transitions result from (un)successful receptions of control packets.
+Consequently, Baloo adopts the following fail-safe mechanism: _a node does not participate in a communication round unless it correctly decodes the control packet_. This guarantees that, even in case of packet losses, a node will never disturb the execution of the rest of the network. For generality and simplicity, the middleware implements only a minimal state machine: A node is either in _Bootstrapping_, _Suspended_, or _Running_ state. State transitions result from (un)successful receptions of control packets.
 
 [[/0_Ressources/state-machine.png|alt=Middleware state-machine]]
-> The middleware in Baloo implements a minimal state machine where a node is either in Bootstrapping, Suspended, or Running state.
+> This **simplified** state machine illustrates the minimal state keeping from the middleware in Baloo, for which a node is either in the _Bootstrapping_, _Suspended_, or _Running_ state.
 
 The node behavior in each of these states is discussed in detail in the [State-machine](Baloo-state-machine) page.
 

@@ -64,6 +64,8 @@ The configuration section (a struct with type `gmw_schedule_t`) contains global 
 
 [[/0_Ressources/gmw_config_t.png|alt=The schedule section of the Baloo control structure]]
 
+If the configuration section is not included in the control packet, the parameters from the previous round are used.
+
 ### `n_retransmissions`
 Many synchronous transmission primitives retransmit multiple times the same packet during communication (see e.g., [Glossy](primitive-glossy)). The number of retransmissions is a key parameter to trade reliability against energy consumption (which -roughly- grows linearly with the number of retransmissions).
 
