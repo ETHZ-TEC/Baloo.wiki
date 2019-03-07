@@ -1,5 +1,5 @@
 ## Objective 
-Describe the different callbacks used in Baloo, their footprint and intended basic usage.
+Describe the different callbacks used in Baloo, their footprint and intended usage.
 
 ## Overview
 
