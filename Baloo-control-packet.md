@@ -1,7 +1,7 @@
 ## Objective 
-Describe in details the elements of the _control_ information (struct `gmw_control_t`) and their intended usage in Baloo.
+Describe in details the elements of the control information (struct `gmw_control_t`) and their intended usage in Baloo.
 
-## Overall structure
+## Overview
 
 The control packet sent by the host in the control slot plays a key role in Baloo: It is constructed such that if a node receives a control packet from the host, this nodes knows exactly
 - how to execute the current communication round, and
@@ -9,7 +9,7 @@ The control packet sent by the host in the control slot plays a key role in Balo
 
 It is important to distinguish between the _**control structure**_ (containing all the sections that we describe in this page), from the _**control packet**_ payload, which typically consists of a subset of these sections. Which sections are eventually included in the control packet depends on some of Baloo settings and one field in the [schedule section](#1-the-schedule-section).
 
-All nodes locally maintain a copy of theit own control structure, which is getting updated every time a new control packet is received (i.e., at the beginning of each round).
+Each node maintains locally **two copies** of the full control structure. One at the NET layer, on which the user has full control, and one at the middleware layer, which is updated automatically when new control packets are received (i.e., at the beginning of each round).
 
 The control packet structure (type `gmw_control_t`) is composed of up to 6 sections.  
 [1. The schedule section](#1-the-schedule-section)  

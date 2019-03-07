@@ -3,7 +3,7 @@
 ## Objective 
 Get familiar with the program flow of a Baloo application. The `baloo-minimal` application is taken as an example.
 
-## General description
+## Overview
 The middleware component of Baloo (referred to as `gmw` - or _Glossy MiddleWare_ - in the code) is implemented as a Contiki protothread (called `gmw_thread`). As described [previously](Baloo-overview), Baloo divides the implementation of the NET layer protocol into two parts. 
 1.  The `gmw_thread` protothread is a generic software component, which is __not meant to be modified by the user__. It is implemented in the `os/net/mac/gmw/gmw.c` file.
 2.  The user-defined component, typically implemented in the example folder (e.g., `example/baloo-minimal/baloo-minimal.c`).

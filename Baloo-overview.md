@@ -43,7 +43,7 @@ The node behavior in each of these states is discussed in detail in the [State-m
 
 ### 5. Callback functions
 
-Baloo facilitates the implementation NET layer protocols with a well-defined programming interface, which is based on callback functions. At specific time points during a communication round, the middleware layer executes a set of callback functions, which contain the implementation of the protocol logic of the NET layer.
+Baloo facilitates the implementation of NET layer protocols with a well-defined programming interface, which is based on callback functions. At specific time points during a communication round, the middleware layer executes a set of callback functions, which contain the implementation of the protocol logic of the NET layer.
 
 The detail of each callbacks and their intended usage is discussed in detail in the [Callbacks functions](Baloo-callbacks) page.
 
