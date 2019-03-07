@@ -17,16 +17,6 @@ Five different callback functions are defined:
 
 The middleware protothread is initialized using the `gmw_init()` function, which has the following prototype
 ```c
-/**
- * @brief                       Prepare the host and source implementation
- *                              structures required to start the middleware and
- *                              call the control structure initialization
- *                              functions from the middleware
- *                              (load default parameters) and the application.
- * @param host_protocol_impl    Hold the host implementation called by GMW
- * @param src_protocol_impl     Hold the source implementation called by GMW
- * @param control               Application side copy of the control structure
- */
 void
 gmw_init(gmw_protocol_impl_t* host_protocol_impl,
          gmw_protocol_impl_t* src_protocol_impl,
