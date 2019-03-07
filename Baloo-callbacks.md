@@ -13,11 +13,11 @@ Describe the different callbacks used in Baloo, their footprint and intended bas
 Baloo facilitates the implementation of NET layer protocols with a well-defined programming interface, which is based on callback functions. At specific time points during a communication round, the middleware layer executes a set of callback functions, which contain the implementation of the protocol logic of the NET layer.
 
 Five different callback functions are defined:  
-[1. on_control_slot_post()](#1-the-`on_control_slot_post`-callback)  
+[1. on_control_slot_post()](#1-the-on_control_slot_post-callback)  
 [2. on_slot_pre()](#2-the-on_slot_pre-callback)  
-[3. on_slot_post()](3-the-on_slot_post-callback)  
-[4. on_round_finished()](4-the-on_round_finished-callback)  
-[5. on_bootstrap_timeout()](5-the-on_bootstrap_timeout-callback)  
+[3. on_slot_post()](#3-the-on_slot_post-callback)  
+[4. on_round_finished()](#4-the-on_round_finished-callback)  
+[5. on_bootstrap_timeout()](#5-the-on_bootstrap_timeout-callback)  
 
 [[/0_Ressources/gmw_callbacks.png|alt=Overview of the callbacks, when they are executed during a round, and their intended usage]]
 > The protocol logic, i.e., the handling of application payloads and the definition of the desired control parameters, is implemented in callback functions. These callbacks are triggered by the middleware before and after each slot and at the end of a round. The middleware schedules the wake-up of the radio core and executes the ST primitives.
