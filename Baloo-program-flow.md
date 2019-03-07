@@ -52,7 +52,9 @@ PROCESS_THREAD(app_process, ev, data)
 
 The `gmw_init()` function initializes the program on the user-side. Most importantly, it loads user-defined parameters in the host node's control structure (to prepare for sending the first control packet).
 
-The `gmw_start()` function initializes the middleware-side. It performs some checks for valid parameter settings, then schedules the first execution of the `gmw_thread`. The `gmw_start()` function takes as parameters the address of two processes (`pre_gmw_proc` and `post_gmw_proc`) that will be polled by the middleware respectively before and after a communication round. Typically, the application process (`app_process`) is passed as `post_gmw_proc` (like in the `baloo-minimal.c` example above). The last two arguments of the `gmw_start()` are pointers to the callback functions that the middleware should execute for the host node and for regular nodes, respectively.
+The `gmw_start()` function initializes the middleware-side. It performs some checks for valid parameter settings, then schedules the first execution of the `gmw_thread`. The `gmw_start()` function takes as parameters the address of two processes (`pre_gmw_proc` and `post_gmw_proc`) that will be polled by the middleware respectively before and after a communication round. 
+
+Typically, the application process (`app_process`) is passed as `post_gmw_proc` (like in the `baloo-minimal.c` example above). The last two arguments of the `gmw_start()` are pointers to the callback functions that the middleware should execute for the host node and for regular nodes, respectively.
 
 Once `gmw_start()` has returned, the application process enters its main loop, where is yield until polled.
 

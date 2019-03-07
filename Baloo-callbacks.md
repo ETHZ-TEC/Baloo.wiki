@@ -1,10 +1,3 @@
-
----
-
-> This page is currently under construction. At this stage, the information included here has no guarantee of being complete nor correct.
-
----
-
 ## Objective 
 Describe the different callbacks used in Baloo, their footprint and intended basic usage.
 
@@ -48,51 +41,23 @@ The rest of this page describes each of Baloo's callbacks in more details.
 The `on control slot post()` callback is executed at the end of the control
 slot. It is used to process the received control information and prepare for the round.
 ```c
-/**
- * @brief                       Called after sending or receiving/missing
- *                              a schedule/control packet
- * @param in_out_schedule       Pointer to the sent/received control packet.
- * @param sync_event            Event tagging success or failure of control
- *                              packet reception.
- * @param pkt_event             Information on the success or the (source of)
- *                              failure of control packet reception.
- * @return gmw_sync_state_t     Desired middleware state for the coming round.
- */
 typedef gmw_sync_state_t (*gmw_on_control_slot_post_callback)(
               gmw_control_t*    in_out_control,
               gmw_sync_event_t  sync_event,
               gmw_pkt_event_t   pkt_event);
 ```
-As shown in the prototype, this callback has three input parameters
-- A _pointer to the [control structure](Baloo-control-packet)_ of the middleware layer, which informs the NET layer of the (potentially) new control information that have been received in the control slot.
-- A _synchronization event_, which informs the NET layer whether the control packet was successfully received of missed.
-- A _packet event_, which informs the NET layer of possible interference during the control slot. This is an advanced feature of Baloo, described in details in its [dedicated page](feat-interference-detect).
+As shown in the prototype, this callback has three input parameters:
+- A _pointer to the [control structure](Baloo-control-packet)_ of the middleware layer informing the NET layer of the (potentially) new control information that have been received in the control slot.
+- A _synchronization event_ informing the NET layer whether the control packet was successfully received of missed.
+- A _packet event_ informing the NET layer of possible interference during the control slot. This is an advanced feature of Baloo, described in details in its [dedicated page](feat-interference-detect).
 
 The callback allows the user to return the desired `gmw_sync_state_t` for the node in this round; that is, whether the node should be set in the _Bootstrapping_, _Running_, or _Suspended_ state (see the [middleware state machine description](Baloo-state-machine)). This is an advanced feature of Baloo, described in details in its [dedicated page](feat-adv-state-machine).
 
 The default is to return `GMW_DEFAULT` with this callback. The resulting state is then selected according to the [middleware state machine](Baloo-state-machine).
 
 ## 2. The `on_slot_pre` callback
-on slot pre() is executed before each data slot. It is used to
-pass the payload to send to the middleware, if any.
+The `on slot pre()` callback is executed before each data slot. It is used to pass the payload to send to the middleware, if any.
 ```c
-/**
- * @brief                       Called before a data slot to prepare for the
- *                              upcoming communication.
- * @param slot_index            Slot index of the upcoming data slot,
- *                              starting at 0.
- * @param slot_assignee         Node ID of the assigned node to this slot
- *                              (or GMW_SLOT_CONTENTION)
- * @param out_len               Size of the payload to send (if any)
- * @param out_payload           Pointer to the payload to send (if any).
- * @param is_initiator          Helper variable:
- *                              1 if (node_id==slot_assignee), 0 otherwise
- * @param is_contention_slot    Helper variable:
- *                              1 if (GMW_SLOT_CONTENTION==slot_assignee),
- *                              0 otherwise
- * @return gmw_skip_event_t     Flag to inform the middleware if the coming slot
- *                              should be executed or skipped/
- */
 typedef gmw_skip_event_t (*gmw_on_slot_pre_callback)(
                       uint8_t   slot_index,
                       uint16_t  slot_assignee,
@@ -101,31 +66,29 @@ typedef gmw_skip_event_t (*gmw_on_slot_pre_callback)(
                       uint8_t   is_initiator,
                       uint8_t   is_contention_slot);
 ```
+As shown in the prototype, this callback has six input parameters:
+- The _slot index_ identifying the upcoming data slot.
+- The _node ID assigned_ to this slot according to this round's schedule
+- A pointer to the length of the payload to send in the upcoming data slot, if any.
+- A pointer to the payload to send in the upcoming data slot, if any.
+- A helper variable checking if the node ID matches the `slot_assignee`.
+- A helper variable checking if the upcoming data slot is a contention slot. Contention is an advanced feature further described in its [dedicated page](feat-contention-slots).
+
+The `on slot pre()` callback returns an event (type `gmw_skip_event_t`) which informs the middleware whether this slot should be skipped. Slot skipping is an advanced feature further described in its [dedicated page](feat-slot-skipping).
+
+The default is to return `GMW_EVT_SKIP_DEFAULT` with this callback, which results in the slot being executed normally.
+
+The middleware will schedule the transmission or reception in the upcoming slot using the following logic:
+- The slot is skipped if the user instructs so.
+- Else, if the callback(s) overrun and the node is too late to start at the scheduled time, the slot is skipped.
+- If the node is set the initiator for the slot, the middleware starts sending.
+- If the slot is set as a contention slot and the payload length (`out_len`) is non-zero, the middleware starts sending.
+- Otherwise, the middleware starts receiving.
 
 ## 3. The `on_slot_post` callback
-on slot post() is executed at the end of each data slot. It is
+The `on slot post()` callback is executed at the end of each data slot. It is
 used to process the received payload, if any.
 ```c
-/**
- * @brief                       Called after a data slot to process the
- *                              received data.
- * @param slot_index            Slot index of the last data slot,
- *                              starting at 0.
- * @param slot_assignee         Node ID of the assigned node to this slot
- *                              (or GMW_SLOT_CONTENTION)
- * @param len                   Size of the received payload (if any)
- * @param payload               Pointer to the received payload (if any).
- * @param is_initiator          Helper variable:
- *                              1 if (node_id==slot_assignee), 0 otherwise
- * @param is_contention_slot    Helper variable:
- *                              1 if (GMW_SLOT_CONTENTION==slot_assignee),
- *                              0 otherwise
- * @param pkt_event             Information on the success or the (source of)
- *                              failure of control packet reception.
- * @return gmw_repeat_event_t   Flag for the middleware to know whether
- *                              the last slot or the whole round should be
- *                              repeated after this slot.
- */
 typedef gmw_repeat_event_t (*gmw_on_slot_post_callback)(
                        uint8_t  slot_index,
                        uint16_t slot_assignee,
@@ -135,44 +98,35 @@ typedef gmw_repeat_event_t (*gmw_on_slot_post_callback)(
                        uint8_t  is_contention_slot,
                 gmw_pkt_event_t pkt_event);
 ```
+As shown in the prototype, this callback has seven input parameters:
+- The _slot index_ identifying the last data slot.
+- The _node ID assigned_ to this slot according to this round's schedule
+- The length of the payload received in the last data slot, if any.
+- A pointer to the payload received in the last data slot, if any.
+- A helper variable checking if the node ID matches the `slot_assignee`.
+- A helper variable checking if the last data slot was a contention slot. Contention is an advanced feature further described in its [dedicated page](feat-contention-slots).
+- A _packet event_ informing the NET layer of possible interference during the control slot (if the [interference detection feature](feat-interference-detect) is used), or if the slot was missed (because of timing issues), or skipped (because on instructed to do so with the `on_slot_pre()` callback).
+
+The `on slot post()` callback returns an event (type `gmw_repeat_event_t`) which informs the middleware whether this slot should be repeated. Slot repeat is an advanced feature further described in its [dedicated page](feat-slot-repeat).
+
+The default is to return `GMW_EVT_REPEAT_DEFAULT` with this callback, which results in the slot being not repeated.
 
 ## 4. The `on_round_finished` callback
-on round finished() is executed at the end of the round. It
-is used to do more time consuming state management
-or data processing.
+The `on round finished()` callback is executed at the end of the round. It is used to do more time consuming state management or data processing.
 ```c
-/**
- * @brief                       Called after the last slot has been handled
- *                              (i.e., after the last on_slot_post callback).
- * @param pre_post_processes    Pointer to the pre-/post-processes to excute
- *                              after this round and before the next one.
- *                              Set to NULL to disable either process.
- */
 typedef void (*gmw_on_round_finish_callback)(
      gmw_pre_post_processes_t* in_out_pre_post_processes);
 ```
+This callback allows the user to specify the processes that should be polled at the end of this round and before the next round; the so-called [pre- and post-processes](Baloo-pre-post-processes). 
 
 ## 5. The `on_bootstrap_timeout` callback
-on bootstrap timeout() is executed when a node fails to
-bootstrap (i.e., it has listened for some time without re-
-ceiving any control packet). This callback allows nodes
-to go to sleep and retry bootstrapping later, in order to
-save energy.
+The `on bootstrap timeout()` callback is executed when a node fails to bootstrap (see the [middleware's state-machine](Baloo-state-machine) description). 
 ```c
-/**
- * @brief                       Called each time a source node timed out while
- *                              trying to receive a control packet.
- *                              This lets the application layer decide whether
- *                              a node should keep trying to bootstrap.
- * @return                      A time to wait (in ms) until we try again
- *                              to receive a control packet.
- *                              If 0 is returned, we try receiving again right
- *                              away; otherwise, the radio is turned off for the
- *                              returned time.
- */
 typedef uint32_t (*gmw_on_bootstrap_timeout_callback)(void);
 ```
+The callback allows the user to return the desired amount of time the middleware should wait before attempting to bootstrap again, which is thought of as a mean to save energy for example if the conditions are deemed bad for bootstrapping (e.g., heavy interference detected, host appears unreachable, etc.).
 
+The returned value is interpreted as time in ms, thus supporting a range from 0 to a theoretical maximum of 4'294'967'295 ms, or 1193 hours, or 49 days. When 0 is returned, the middleware retries to bootstrap immediately.
 
 ---
 Next > [Baloo - Pre- and Post-Processes](Baloo-pre-post-processes)
