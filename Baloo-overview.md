@@ -49,7 +49,7 @@ The detail of each callbacks and their intended usage is discussed in detail in 
 
 ### 6. The pre- and post-processes
 
-The middleware in Baloo can be configured to poll a given processe bedore (pre-process) and after (post-process) each communication round.
+The middleware in Baloo can be configured to poll a given processs before (pre-process) and after (post-process) each communication round.
 
 More details about these processes and their intended usage is discussed in detail in the [Pre- and Post-Processes](Baloo-pre-post-processes) page.
 
