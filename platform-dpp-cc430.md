@@ -1,24 +1,16 @@
 # Dual-Processor Platform - cc430
 
----
+The [Dual-Processor Platform](https://gitlab.ethz.ch/tec/public/flocklab/wikis/Man/Targets) is a custom design from ETH Zurich. It allows to flexibly combine and connect two MCU, where one is dedicated to radio communication. A third MCU implements the [Bolt interconnect](http://doi.acm.org/10.1145/2809695.2809706) between the other two MCU.
+Baloo is available for a version of the DPP embedding a [Texas Instrument (TI) CC430 System-on-Chip (SoC)](http://www.ti.com/product/CC430F6137).
 
-> This page is currently under construction. At this stage, the information included here has no guarantee of being complete nor correct.
-
----
-
-
-The [Dual-Processor Platform]() is a custom design from ETH Zurich. It allows to flexibly combine and connect two MCU, where one is dedicated to radio communication. Baloo is available for a version of the DPP embedding a [Texas Instrument (TI) CC430 System-on-Chip (SoC)]().
-
-A network of these 26 such platforms is available for public testing on the [FlockLab testbed]().
+A network of these 26 such platforms is available for public testing on the [FlockLab testbed](http://flocklab.ethz.ch).
 
 ### Key features
-**UPDATE FEATURES (TAKE FROM FLOCKLAB PAGE DESCRIPTION)**
-- 250kbps 2.4GHz IEEE 802.15.4 Chipcon Wireless Transceiver
-- 8MHz Texas Instruments MSP430 microcontroller (10k RAM, 48k Flash)
-- Integrated ADC, DAC, Supply Voltage Supervisor, and DMA Controller
-- Integrated onboard antenna with 50m range indoors / 125m range outdoors
-- Integrated Humidity, Temperature, and Light sensors
-- Hardware link-layer encryption and authentication
-- USB interface
+#### MCUs
+- CC430F5147
+- MSP432P401R (Rev.B)
+- MSP430FR5969 (BOLT)
+#### Radio
+CC430 SoC, CC1101-based (868 MHz)
 
-The platform datasheet is available at **ADD LINK**
+The radio SoC datasheet is available at http://www.ti.com/product/CC430F6137
