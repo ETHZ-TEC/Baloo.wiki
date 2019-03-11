@@ -1,25 +1,21 @@
-
----
-
-> This page is currently under construction. At this stage, the information included here has no guarantee of being complete nor correct.
-
----
-
-
+## Objective
 
 This page contains common problems you may encounter while using Baloo. And how to solve them.
+- [The host does not start sending](#the-host-does-not-start-sending)
+
 
 ## The host does not start sending
 
-> When the host starts, nothing seems to happen, with no failure message.
+**Situation**  
+When the host starts, nothing seems to happen, with no failure message.
 
-The problem might be that you are misconstructing the control packet. Typically, the `schedule` overwrites the `config` section. As a result, the middleware does not find any valid configuration to start and stops.
+The problem might be that you have misconstructed the control packet. Typically, the `schedule` section is overwriting the `config` section (see [Baloo control packet description](Baloo-control-packet)). As a result, the middleware does not find any valid configuration and stops.
 
-**What do to?** Verify that you are setting the correct size for your control schedule section, using 
+**What do to?**  
+Verify that you are setting the correct size for your control schedule section. This is controlled with the following define (set to 10 by default): 
 ```
 #define GMW_CONF_MAX_SLOTS
 ```
-This define is used in the declaration of the `gmw_control_t` type.
 
 ## No control packet transmitted
 
