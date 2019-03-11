@@ -13,11 +13,11 @@
 - [ ] Documentation!
 - [ ] Flexible logging
 - [ ] Debugging and testing
-- [ ] Complete and commented list of the GMW macros
 - [ ] Extend the minimal GMW state machine
 
 ## Minor priority things
 
+- [ ] Starvation protection
 - [ ] `channel_hopping_mode`
 - [ ] Compile-time check for invalid GMW settings
 - [ ] Enhancement of the Static feature
@@ -53,11 +53,6 @@ The problem is that this structure must be rich enough to provide all informatio
 
 We need to provide some efficient way of **debugging** testing implementation on the middleware. The ideal scenario would be to have a workable simulator for that (see possibility on Cooja for TelosB motes, and Renode for CC2538-based motes)
 
-### Complete and commented list of the GMW macros
-
-Important to have a list of all macros that are candidates to be modified in the `project-conf.h` file. This will give to the system designer _one_ file to look at and get a quick overview of how the middleware is configured, and how to adapt the parameters.
-> To some extend, this is already the `gmw-conf.h` file. But I am not yet 100% sure that everything is in there. Needs to be double-checked.
-
 ### Extend the minimal GMW state machine
 
 Right now, the `on_control_post()` is not executed when a non-valid control packet is being received; nodes directly go back to bootstrap. It would be nice to extend this so that the callback is always executed. This would mean adding a new `sync_event` (e.g. `GMW_EVT_CONTROL_INVALID`), which would by default transition to the Bootstrapping state.
@@ -67,6 +62,9 @@ Right now, the `on_control_post()` is not executed when a non-valid control pack
 ---
 
 ## Minor priority things
+
+### Starvation protection
+At the moment, callbacks cannot be interrupted (e.g., in case they overrun). If we want to let the user do this (as an advanced feature), the `gmw.c` needs to be modified (e.g. include the callback execution in an independent process).
 
 ### `channel_hopping_mode`
 If and when we have primitives that support both channel-hopping and non-channel hopping modes, implement the `channel_hopping_mode` API in th config section.
