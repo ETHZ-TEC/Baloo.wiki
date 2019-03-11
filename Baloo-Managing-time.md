@@ -44,10 +44,10 @@ As presented in the [control packet description](Baloo-control-packet), the `tim
 
 To keep these variables small while offering a large range of possible settings to the user, Baloo implements four different time scales for these variables: 1s, 100ms, 10ms, and 1ms. The values in the `time` and `period` fields are interpreted by the middleware as multiple of the selected time scale, which can be set by the user with the following macro (typically done in `project-conf.h`)
 ```c
-#define GMW_CONF_PERIOD_TIME_BASE         { GMW_CONF_PERIOD_TIME_BASE_1s        < OR > 
-                                            GMW_CONF_PERIOD_TIME_BASE_100ms     < OR > 
-                                            GMW_CONF_PERIOD_TIME_BASE_10ms      < OR > 
-                                            GMW_CONF_PERIOD_TIME_BASE_1ms   } 
+#define GMW_CONF_PERIOD_TIME_BASE    { GMW_CONF_PERIOD_TIME_BASE_1s        < OR > 
+                                       GMW_CONF_PERIOD_TIME_BASE_100ms     < OR > 
+                                       GMW_CONF_PERIOD_TIME_BASE_10ms      < OR > 
+                                       GMW_CONF_PERIOD_TIME_BASE_1ms   } 
                                             
 ```
 The time scale is set to `GMW_CONF_PERIOD_TIME_BASE_1s` by default.
