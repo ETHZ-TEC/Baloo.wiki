@@ -1,12 +1,13 @@
 ## Objective
 
-This page contains common problems you may encounter while using Baloo. And how to solve them (hopefully). Shall you face other specific issues, do not hesitate to [write us about it!](mailto:jacobr@ethz.ch)
+This page contains common problems you may encounter while using Baloo. And how to solve them (hopefully). 
 - [Nodes never bootstrap](#nodes-never-bootstrap)
 - [The host does not start sending](#the-host-does-not-start-sending)
 - [Slot starts but packets are not sent](#slot-starts-but-packets-are-not-sent)
 - [On the desk, nodes fail to bootstrap](#on-the-desk-nodes-fail-to-bootstrap)
 - [Buggy payload received from Glossy (sky mote only)](#buggy-payload-received-from-Glossy-sky-mote-only)
 
+Shall you face other specific issues, do not hesitate to [write us about it!](mailto:jacobr@ethz.ch)
 <!-- ************************* --> 
 ---
 ### Nodes never bootstrap
