@@ -15,7 +15,7 @@ The available frequency sources depend on the platform. Below are listed the val
 
 ## Software
 
-The execution of the middleware protothread is based on the firings of a real-time timer (an `rtimer-ext`, see [the dedicated page](Contiki-extension:-rtimer--ext)); thus, the middleware executes in interrupt context. Other running processes (e.g., [Baloo pre- and post-processes](Baloo-pre-post-processes)) are interrupted by the middleware.
+The execution of the middleware protothread is based on the firings of a real-time timer (an `rtimer-ext`, see [the dedicated page](Contiki-extension-rtimer--ext)); thus, the middleware executes in interrupt context. Other running processes (e.g., [Baloo pre- and post-processes](Baloo-pre-post-processes)) are interrupted by the middleware.
 
 In the current implementation, [Baloo's callbacks](Baloo-callbacks) are executed by the middleware, which implies that they also run in interrupt context, which may cause problems in case of overruns.
 With a different implementation, the middleware could interrupt an overrunning callback to ensure that communication slots start on time, but that is not desirable in general; an interrupted callback would have to be considered as a failure by the NET layer. In such a case, successfully participating in the corresponding data slot would not really matter anyway. 
