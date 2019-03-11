@@ -43,4 +43,4 @@ In the _Suspended_ state, the post-process is polled immediately after the contr
 In the _Bootstrapping_ state, the pre-process is never polled by the middleware. By definition, in this state, a node is not synchronized, so one does not know when "before the round" actually is.
 
 ---
-Next > [Baloo - Time management](Baloo:-Managing-time)
+Next > [Baloo - Time management](Baloo-Managing-time)

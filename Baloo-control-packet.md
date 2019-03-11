@@ -30,7 +30,7 @@ The schedule section (a struct with type `gmw_schedule_t`) contains generic info
 
 ### `time` and `period`
 
-The `time` and `period` fields respectively hold the absolute network time and the time interval until the next round. Both variable are expressed as multiple of the same time base (see more details about [different time management in Baloo](Baloo:-Managing-time)). By default, `time` and `period` are expressed in second.
+The `time` and `period` fields respectively hold the absolute network time and the time interval until the next round. Both variable are expressed as multiple of the same time base (see more details about [different time management in Baloo](Baloo-Managing-time)). By default, `time` and `period` are expressed in second.
 
 The `time` is **not used by the middleware** to schedule communication in Baloo: Everything is organised based on the relative time from a previous round. In other words, the middleware schedule a future round based on the start time of the current round and the `period` contained in the schedule. 
 The `time` field is included in the schedule structure mostly for timestamping purposes (e.g., in a data collection scenario, distributed nodes may use the global time information to timestamp their sensor readings). It is not necessary to the correct behavior of Baloo.
@@ -96,7 +96,7 @@ The control packet is always sent using Glossy.
 ### `gap_time`
 The `gap_time` field lets the user select the desired time between two consecutive data slots, which must be large enough to execute the [post- and pre-slot callbacks](Baloo-callbacks). The gap time and its interplay with other timing parameters is illustrated further down.
 
-By default, the gap time can be set with a 100us precision, resulting in a value range of 0 to 25.5ms (see [Baloo's time management](Baloo:-Managing-time) for more details). 
+By default, the gap time can be set with a 100us precision, resulting in a value range of 0 to 25.5ms (see [Baloo's time management](Baloo-Managing-time) for more details). 
 The user can easily set the desired gap time with the following helper macro, which converts a numerical value in us into the corresponding setting (rounded up)
 ```c
 #define GMW_US_TO_GAP_TIME(t)
@@ -109,7 +109,7 @@ The gap time after the control packet is set independently using the `GMW_CONF_T
 ### `slot_time`
 The `slot_time` field lets the user select the desired time of a data slot. This corresponds to the _maximal_ time a primitive is allowed to execute; in other words, the execution of a running primitive is interrupted if the slot time is exceeded. The slot time and its interplay with other timing parameters is illustrated further down.
 
-By default, the slot time can be set with a 500us precision, resulting in a value range of 0 to 127.5ms (see [Baloo's time management](Baloo:-Managing-time) for more details). 
+By default, the slot time can be set with a 500us precision, resulting in a value range of 0 to 127.5ms (see [Baloo's time management](Baloo-Managing-time) for more details). 
 The user can easily set the desired slot time with the following helper macro, which converts a numerical value in us into the corresponding setting (rounded up)
 ```c
 #define GMW_US_TO_SLOT_TIME(t)
@@ -120,7 +120,7 @@ Unless configured otherwise, Baloo uses the `GMW_CONF_T_DATA` macro, which is se
 The slot time for the control packet is set independently using the `GMW_CONF_T_CONTROL` macro. By default, it is set to the minimal slot length for a regular Glossy flood to compute (see `gmw-conf.h` and/or the description of [Glossy](primitive-glossy)).
 
 [[/0_Ressources/gmw_gap_guard_slot_times.png|alt=Interplay of slot, guard, and gap times]]
-> The slot, gap, and guard times define when the different nodes start the execution of the different slots in the round. More details about all the timing settings can be found in the [Baloo's 's time management](Baloo:-Managing-time) page.
+> The slot, gap, and guard times define when the different nodes start the execution of the different slots in the round. More details about all the timing settings can be found in the [Baloo's 's time management](Baloo-Managing-time) page.
 
 ## 3. The slot configuration section
 In a given round, it may be that different slots would benefit from different configuration parameters. The slot configuration section (an array of type `gmw_slot_config_t`) caters for such cases. In the current implementation, the user can select on a per-slot basis 

@@ -37,7 +37,7 @@ Unless explicitly stated otherwise, all Baloo sources are distributed under the 
 - [State-machine](Baloo-state-machine)
 - [Callback functions](Baloo-callbacks)
 - [Pre- and Post-Processes](Baloo-pre-post-processes)
-- [Time management](Baloo:-Managing-time)
+- [Time management](Baloo-Managing-time)
 - [Debugging common problems](Baloo-debugging)
 
 # Advanced features
