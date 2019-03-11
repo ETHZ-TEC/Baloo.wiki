@@ -8,8 +8,8 @@ The general concept of Baloo and its working principles have been presented in t
 > *Synchronous Transmissions Made Easy: Design Your Network Stack with Baloo*  
 Romain Jacob, Jonas Bächli, Reto Da Forno, Lothar Thiele   
 Proceedings of the 2019 International Conference on Embedded Wireless Systems and Networks (EWSN) 2019.  
-[PDF](https://www.research-collection.ethz.ch/handle/20.500.11850/324254)  
-[Presentation](https://www.research-collection.ethz.ch/handle/20.500.11850/328814)
+[ [Paper](https://www.research-collection.ethz.ch/handle/20.500.11850/324254) ] 
+[ [Presentation](https://www.research-collection.ethz.ch/handle/20.500.11850/328814) ]
 
 **Online presence**  
 * [GitHub repository](https://github.com/ETHZ-TEC/Baloo)
