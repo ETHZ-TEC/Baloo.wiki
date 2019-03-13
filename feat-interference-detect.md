@@ -8,7 +8,7 @@ Certain protocols try to detect situations of (hopefully sporadic) interference.
 The implementation of this feature depends on the radio capability, which makes it inherently platform-dependent.
 
 Baloo lets the user select two configuration parameters: 
-- a power threshold in dBm and .
+- a power threshold in dBm,
 - a minimal number of threshold crossing to assess that there is interference. 
 
 The assessment is made at the end of the communication slots, before the `on_control_post()` or `on_slot_post()` callback is executed.
