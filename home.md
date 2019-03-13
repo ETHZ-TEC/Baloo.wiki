@@ -56,7 +56,7 @@ Unless explicitly stated otherwise, all Baloo sources are distributed under the 
 
 ### Radio settings
 
-- [Channel hopping](feat-channel-hopping)
+- [Channel setting](feat-RF-channel)
 - [Transmit power setting](feat-TX-power)
 
 # Platform, primitives, and network stacks
