@@ -14,6 +14,7 @@
 - [ ] Flexible logging
 - [ ] Debugging and testing
 - [ ] Extend the minimal GMW state machine
+- [ ] Extend the noise detection feature
 
 ## Minor priority things
 
@@ -56,6 +57,10 @@ We need to provide some efficient way of **debugging** testing implementation on
 ### Extend the minimal GMW state machine
 
 Right now, the `on_control_post()` is not executed when a non-valid control packet is being received; nodes directly go back to bootstrap. It would be nice to extend this so that the callback is always executed. This would mean adding a new `sync_event` (e.g. `GMW_EVT_CONTROL_INVALID`), which would by default transition to the Bootstrapping state.
+
+### Extend the noise detection feature
+
+Extend the noise detection to be compatible with multiple primitives (demands to adapt the `gmw_communication_active()` function)
 
 ---
 ---
