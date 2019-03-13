@@ -1,7 +1,49 @@
+## Objective 
 
----
+Describe the advanced state machine feature in Baloo.
 
-> This page is currently under construction. At this stage, the information included here has no guarantee of being complete nor correct.
+## Description
 
----
+The middleware layer in Baloo implements a [minimal state machine](Baloo-state-machine), in which a node is either in _Bootstrapping_, _Suspended_, or _Running_ state. By default, the state transitions are driven by the reception of control packets. 
 
+However, the user can modify the default behavior (described here) using the [`on_control_post()` callback function](Baloo-callbacks), by simply returning the desired state for the coming round.
+
+This feature is **always active**. 
+
+### Availability
+The advanced state machine feature is available for all supported platforms. 
+
+### Compatibility
+The advanced state machine feature is compatible with all the other features.
+
+## Using the feature 
+
+The advanced state machine is implemented in the middleware layer. The [`on_control_post()` callback function](Baloo-callbacks) informs the NET layer of the (un)successful reception of the control packet, which should update the node internal state accordingly (e.g., updating some configuration parameters, triggering external processes, etc.)
+
+In addition, the user can set the desired middleware state (i.e., _Bootstrapping_, _Suspended_, or _Running_) as return value of the callback.
+```c
+typedef enum {
+  GMW_BOOTSTRAP = 0,
+  GMW_RUNNING,
+  GMW_SUSPENDED,
+  GMW_DEFAULT,              /* State is decided on following the standard GMW
+                             * state-machine */
+} gmw_sync_state_t;
+```
+
+> For example, this allows the user to force a node to be in the _Running_ state, even though the control packet has been missed; according to the middleware state machine, the node should then transition to the _Suspended_ or _Bootstrapping_ state.
+
+It is important to keep in mind that using this feature **nulls the guarantees given by Baloo that a node never disturbs** the execution of the rest of the network. 
+> To keep the same example, when a node misses a control packet but is forced in the _Running_ state, if the control packet contained new information, this node does not now it and may start operating differently than the rest of the network.
+
+Thus, this feature should be used with care. There are two common cases where it is useful:
+- **To postpone a transition to the _Bootstrapping_ state**  
+If there is intereference (e.g., detected using [the corresponding feature](feat-interference-detect)), the user may want to leave nodes in the _Suspended_ state, even after two consecutive control packet misses.
+- **To maintain nodes in the _Running_ state**  
+If the control packet content never changes, the nodes do not _need_ to receive the control packet in order to know how to operate (since it does not change, by design of the NET layer). The reception of the control packet only serves for synchronization. 
+Similarly, if the control changes according to a static policy, nodes can recompute the control information locally.
+In such a case, it is common to use the [static control](feat-static-control) feature as well.
+
+## Example
+
+The `baloo-crystal` application (see `\examples`) provides an example use this feature: once synchronized (i.e., one control packet has been received), the source nodes always remain in the _Running_ state.

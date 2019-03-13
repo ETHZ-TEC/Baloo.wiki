@@ -15,11 +15,11 @@ The assessment is made at the end of the communication slots, before the `on_con
 
 This feature is **disabled by default**. 
 
-## Compatibility
+### Availability
+The interference detection feature is available for all supported platforms. 
 
-In the current implementation, the interference detection feature is **available for all supported platforms**. 
-
-It is however **not compatible** with the [use of multiple primitives](feat-switching-primitives).
+### Compatibility
+The interference detection feature is not compatible with the [use of multiple primitives](feat-switching-primitives).
 
 ## Using the feature 
 
