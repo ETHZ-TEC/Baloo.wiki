@@ -19,7 +19,8 @@ This feature is **disabled by default**.
 Available for all supported platforms. 
 
 ### Compatibility
-Not compatible with the [use of multiple primitives](feat-switching-primitives).
+Not compatible with the [use of multiple primitives](feat-switching-primitives).  
+Compatible with all other features.
 
 ## Using the feature 
 
