@@ -49,8 +49,11 @@ The user selects the primitive to execute via the control information by indicat
 - in the [configuration section](Baloo-control-packet#2-the-configuration-section), in which case the same primitive is used for all the data slots,
 - in the [slot configuration](Baloo-control-packet#3-the-slot-configuration-section), in which case the primitive may be [configured on a per-slot basis](feat-slot-config).
 
-Some communication primitives may require specific configurations (see e.g., [Chaos](primitive-chaos)). Refer to the respective [primitive descriptions](home#supported-primitives) for more details.
+Some communication primitives may require specific configurations (see e.g., [Chaos](primitive-chaos)). Refer to the respective [primitive descriptions](home#supported-primitives) for more details. Moreover, one must add the source file of the primitives to use in the application `Makefile`, e.g.
+```c
+PROJECT_SOURCEFILES += chaos.c
+```
 
 ## Example
 
-The `baloo-crystal` application (see `\examples`) provides an example use this feature: once synchronized (i.e., one control packet has been received), the source nodes always remain in the _Running_ state.
+The `baloo-test-chaos` and `baloo-test-strobing` applications (see `\examples`) provide examples of this feature.

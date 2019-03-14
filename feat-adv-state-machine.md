@@ -50,4 +50,4 @@ In such a case, it is common to use the [static control](feat-static-control) fe
 
 ## Example
 
-The `baloo-test-chaos` and `baloo-test-strobing` applications (see `\examples`) provide examples of this feature.
+The `baloo-crystal` application (see `\examples`) provides an example use this feature: once synchronized (i.e., one control packet has been received), the source nodes always remain in the _Running_ state.
