@@ -14,7 +14,7 @@ This feature is **always active**.
 Available for all supported platforms. 
 
 ### Compatibility
-Compatible with all the other features and communication primitives.
+Compatible with all the features and communication primitives.
 
 ## Using the feature 
 
