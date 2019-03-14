@@ -29,4 +29,4 @@ When using the Strobing primitive, the user can define a specific packet length 
 
 ## Example
 
-The `baloo-test-strobing` applications (see `\examples`) provides an example of the use of this primitive.
+The `baloo-test-strobing` application (see `\examples`) provides an example of the use of this primitive.
