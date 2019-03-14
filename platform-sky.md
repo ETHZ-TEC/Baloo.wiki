@@ -12,3 +12,8 @@ Baloo is available for the Sky mote, but simulation of Baloo programs in Cooja i
 - USB interface
 
 The platform datasheet is available at https://www.snm.ethz.ch/snmwiki/pub/uploads/Projects/tmote_sky_datasheet.pdf
+
+## Supported primitives
+- [Glossy](primitive-glossy)
+- [Chaos](primitive-chaos)
+- [Strobing](primitive-strobing)

@@ -14,3 +14,7 @@ A network of these 26 such platforms is available for public testing on the [Flo
 CC430 SoC, CC1101-based (868 MHz)
 
 The radio SoC datasheet is available at http://www.ti.com/product/CC430F6137
+
+## Supported primitives
+- [Glossy](primitive-glossy)
+- [Strobing](primitive-strobing)
