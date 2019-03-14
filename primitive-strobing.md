@@ -8,7 +8,8 @@ Describe the strobing communication primitive.
 Available for all supported platforms. 
 
 ### Compatibility
-Compatible with all features of Baloo.
+Not compatible with the [interference detection](feat-interference-detect). 
+Compatible with all the other features.
 
 ## Using the feature 
 Using this primitive requires to enable the [switching primitive feature](feat-switching-primitives).
