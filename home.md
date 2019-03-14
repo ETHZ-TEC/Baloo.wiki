@@ -28,7 +28,7 @@ Unless explicitly stated otherwise, all Baloo sources are distributed under the 
 
 # Getting started
 - [Setting up Contiki-NG](Contiki-install)
-- [Build and run your first network stack](Baloo-build-and-run)
+- [Build and run your first Baloo program](Baloo-build-and-run)
 
 # Programming with Baloo
 - [Overview of Baloo](Baloo-overview)
