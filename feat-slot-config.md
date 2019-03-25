@@ -42,8 +42,8 @@ typedef struct __attribute__((packed)) gmw_control {
 } gmw_control_t;
 ```
 > **Beware!**  
-Adding the `gmw_slot_config_t` section to the control structure does not mean that this section will be sent in the control packet sent by the host! To send this section in a control slot, you must use the  `GMW_CONTROL_SET_SLOT_CONFIG(control)` instruction when preparing your [control packet](Baloo-control-packet).  
-This sets a flag that is read by the middleware which then compiles the `gmw_slot_config_t` to the control packet.
+Adding the `gmw_slot_config_t` section to the control structure does not mean that this section will be sent in the control packet sent by the host! To send this section in a control slot, the  `GMW_CONTROL_SET_SLOT_CONFIG(control)` instruction must be executed when preparing the [control packet](Baloo-control-packet).  
+This sets a flag for the middleware to compile the `gmw_slot_config_t` into the control packet.
 
 The per-slot configuration let the user define, independently for each slot in a round:
 - The [number of retransmissions](#per-slot-number-of-retransmissions) executed by the primitive (if relevant) (from 0 to 7). 
@@ -65,7 +65,7 @@ When the per-slot configuration feature is used, the user can select up to 8 dif
 ```c
 #define GMW_SLOT_TIME_X            8000 /* in us, where X = {0-7} */
 ```
-In the `slot_config` section, the user specifies the desired slot time index (from 0 to 7). The middleware looks up the corresponding slot time value and configures the slots accordingly.
+In the `slot_config` section, the user specifies the desired slot time index (from 0 to 7). The middleware looks up the corresponding slot time and configures the slot accordingly.
 
 > **Note**  
 The general configuration of the slot times is not affected. Hence, by default slot times can be set with a 500us precision, from 0 to 127.5ms; see the [time management page](Baloo-Managing-time#slot-time) for more details. 
@@ -78,4 +78,4 @@ When the per-slot configuration feature AND the [switching between different pri
 
 The `baloo-test-strobing` application (see `\examples`) provides an example use this feature: in this example, the slot length changes on per-slot. The strobing primitive is used and the number of retransmissions is set to 4. 
 
-This also illustrates that if the slot time is too short, the execution of the primitive is interrupted by the middleware; in this example, there is not always enough time to send 4 strobes in one slot.
+This example also illustrates that if the slot time is too short, the execution of the primitive is interrupted by the middleware; in this example, there is not always enough time to send 4 strobes in one slot.
