@@ -29,14 +29,14 @@ typedef enum {
 } gmw_skip_event_t;
 ```
 
-If the user returns `GMW_EVT_SKIP_SLOT`, the middleware does not start the communication primitive in the following slot. The [on_slot_post() callback](Baloo-callbacks#3-the-on_slot_post-callback) is executed immediatly. The next data slot is executed normally.
+If the user returns `GMW_EVT_SKIP_SLOT`, the middleware does not start the communication primitive in the following slot. The [on_slot_post() callback](Baloo-callbacks#3-the-on_slot_post-callback) is executed immediately. The next data slot is executed normally.
 
 ### Skipping an entire round
 
-Skipping an entire round can be triggered using the [advanced state machine feature](feat-adv-state-machine). The user can set the state of any node to _Suspended_ by returning `GMW_SUSPENDED` in the [`on_control_slot_post()` callback](Baloo-callbacks#1-the-on_control_slot_post-callback) function. This results in the middleware executing the [`on_round_finished()` callback](Baloo-callbacks#4-the-on_round_finished-callback) immediatly, then yielding until the next round.
+Skipping an entire round can be triggered using the [advanced state machine feature](feat-adv-state-machine). The user can set the state of any node to _Suspended_ by returning `GMW_SUSPENDED` in the [`on_control_slot_post()` callback](Baloo-callbacks#1-the-on_control_slot_post-callback) function. This results in the middleware executing the [`on_round_finished()` callback](Baloo-callbacks#4-the-on_round_finished-callback) immediately, then yielding until the next round.
 
 ## Example
 
 The `baloo-sleeping-beauty` application (see `\examples`) provides an example use this feature: At the end of the protocol bootstrapping phase, the network host selects a subset of nodes that should participate in the next few rounds; all other nodes skip the round and go to sleep (i.e., they skip an entire round).
 
-Moreover, the protocol periodicly performs link quality estimations. Each node maintains a list of neighbouring nodes, which allows them to skip the communication slots used by their non-neighbouring nodes (i.e., they skip single slots).
+Moreover, the protocol periodically performs link quality estimations. Each node maintains a list of neighboring nodes, which allows them to skip the communication slots used by their non-neighboring nodes (i.e., they skip single slots).
