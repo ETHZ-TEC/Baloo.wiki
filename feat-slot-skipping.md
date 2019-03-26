@@ -23,9 +23,9 @@ Baloo allows the user to trigger skipping using the return values of certain [ca
 Skipping a single slot can be triggered using the return value of the [`on_slot_pre()` callback](Baloo-callbacks#2-the-on_slot_pre-callback). The return type of this callback is `gmw_skip_event_t`, which is a `enum` containing the following values:
 ```c
 typedef enum {
-  GMW_EVT_NO_SKIP      = 0,    /* The slot is executed normally */
-  GMW_EVT_SKIP_SLOT    = 1,    /* The slot is skipped: the node turns off its radio */
-  GMW_EVT_SKIP_DEFAULT = 0     /* Default = no skip */
+  GMW_EVT_NO_SKIP      = 0,  /* The slot is executed normally */
+  GMW_EVT_SKIP_SLOT    = 1,  /* The slot is skipped: the node turns off its radio */
+  GMW_EVT_SKIP_DEFAULT = 0   /* Default = no skip */
 } gmw_skip_event_t;
 ```
 
@@ -33,7 +33,7 @@ If the user returns `GMW_EVT_SKIP_SLOT`, the middleware does not start the commu
 
 ### Skipping an entire round
 
-Skipping an entire round can be triggered using the [advanced state machine feature](feat-adv-state-machine). The user can set the state of any node to _Suspended_ by returning `GMW_SUSPENDED` in the [`on_control_slot_post()` callback](Baloo-callbacks#5-the-on_bootstrap_timeout-callback) function. This results in the middleware executing the [`on_round_finished()` callback](Baloo-callbacks#4-the-on_round_finished-callback) immediatly, then sleeping until the next round.
+Skipping an entire round can be triggered using the [advanced state machine feature](feat-adv-state-machine). The user can set the state of any node to _Suspended_ by returning `GMW_SUSPENDED` in the [`on_control_slot_post()` callback](Baloo-callbacks#1-the-on_control_slot_post-callback) function. This results in the middleware executing the [`on_round_finished()` callback](Baloo-callbacks#4-the-on_round_finished-callback) immediatly, then sleeping until the next round.
 
 ## Example
 
