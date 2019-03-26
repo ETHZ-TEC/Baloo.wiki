@@ -1,25 +1,52 @@
+## Objective 
 
----
+Describe the slot repeat feature in Baloo.
 
-> This page is currently under construction. At this stage, the information included here has no guarantee of being complete nor correct.
+## Description
 
----
+It may be useful to repeat the execution of specific slots, or even entire communication rounds (e.g., when the number of slots required in a round is dynamic) or to retransmit lost packets.
+The slot repeat feature in Baloo caters for such needs.
 
+This feature is  **always enabled**.
 
-`gmw-test-round-repeat`
-**Runs for both cc430 and sky mote** Set the corresponding define in `project-conf.h` and `TARGET` in the project `Makefile`  
-Test application showing the round-repeat feature. The slot post callbacks are modified to return a 'repeat event'. This event is used by the middleware to either
-* restart the current round (`GMW_EVT_ROUND_REPEAT`)
-* re-execute the last slot (`GMW_EVT_SLOT_REPEAT`)
+### Availability
+Available for all supported platforms. 
 
-The repetition decision is taken _independently by all nodes_. This is therefore a **dangerous feature** to use: Beware that nodes take their decision in a deterministic and compatible manner. Otherwise, nodes may start executing different schedule, and it is going to be chaos pretty quickly!
+### Compatibility
+Compatible with all features and communication primitives.
 
-The middleware will interrupt the execution of a round if it is repeated too much and overruns (based on the current round period and pre-/post-processing time).  
-This feature can be observed by increasing the defined values for `GMW_CONF_T_POSTPROCESS_MIN` and `GMW_CONF_T_PREPROCESS`. For example, the following setting will lead in the rounds being often interrupted by the middleware, but not always:
+## Using the feature 
+
+> **Beware!**  
+The repetition decisions are taken _independently by every node_. This is therefore a **dangerous feature** to use: all nodes must take decisions in a deterministic and/or compatible manner.   
+Otherwise, nodes may start executing different schedules, quickly resulting in chaos!
+
+Baloo allows the user to trigger repeating slots or rounds using the return values of the [`on_slot_post()` callback](Baloo-callbacks#3-the-on_slot_post-callback) function. 
+The return type of this callback is `gmw_repeat_event_t`, which is a `enum` containing the following values:
+```c
+typedef enum {
+  GMW_EVT_NO_REPEAT      = 0,  /* No repetition */
+  GMW_EVT_REPEAT_SLOT    = 1,  /* Repeat the last data slot */
+  GMW_EVT_REPEAT_ROUND   = 2,  /* Start over the complete round */
+  GMW_EVT_REPEAT_DEFAULT = 0   /* Set default same as 'NO_REPEAT' */
+} gmw_repeat_event_t;
 ```
-#define GMW_CONF_T_POSTPROCESS_MIN      800 // ms
-#define GMW_CONF_T_PREPROCESS           800 // ms
-```
 
-In this test app, all slots are contention slots. Source nodes send in each slot with roughly 50% probability. At the last slot of the round, they check how many packets they have sent in this round. If it is at least 10, they stop. If it is less, they pass `GMW_EVT_ROUND_REPEAT` to the middleware layer and repeat the round.  
-The host never sends. At the last slot of the round, it checks if it has successfully received at least one packet in the last three slots. If yes, it passes `GMW_EVT_ROUND_REPEAT` to the middleware layer and repeat the round. Otherwise, the round ends as usual.
+If the user returns `GMW_EVT_REPEAT_SLOT`, the middleware executes again the same data slot (`on_slot_pre()` callback, data slot, and `on_slot_post()` callback). The same data slot may be repeated over and over again if the user keeps returning `GMW_EVT_REPEAT_SLOT` in the `on_slot_post()` callback.
+
+If the user returns `GMW_EVT_REPEAT_ROUND`, the middleware starts over the round excution with the first data slot (starting with the `on_slot_pre()` callback of the first slot.
+
+Using this feature implies that the actual length of a round is dynamic. More precisely, it may vary in ways which are beyond the control of the middleware. Potentially, a round/slot could be repeated many times, until the round becomes larger than the [round period](Baloo-control-packet#period). 
+
+Baloo addresses this issue as follows: The middleware does not control the number of repeatitions, but it monitors the total length of the round. 
+After each data slot (i.e., after the `on_slot_post()` callback has returned), the round length is checked against a given threshold. If the threshold is exceeded, the round is terminated immediately: the NET layer is notified with an error message, the `on_round_finished()` callback is executed, and the next round is scheduled.
+
+The round length threshold is computed dynamically as follow: 
+```
+threshold = period - GMW_CONF_T_PREPROCESS - GMW_CONF_T_POSTPROCESS_MIN
+```
+where `GMW_CONF_T_PREPROCESS` and `GMW_CONF_T_POSTPROCESS_MIN` are configuration parameters for [Baloo pre- and post-processes](Baloo-pre-post-processes). Unformally, the threshold correspond to "the available time" between two rounds: the [round period](Baloo-control-packet#period) minus the reserved time for the pre- and post-processes. 
+
+## Example
+
+The `baloo-crystal` application (see `\examples`) provides an example use this feature. In this protocol, the schedule contains only two slots: one for sources to send application data, and another for the sink node to send back an acknowledgement. The NET layer repeats these two slots until no source has application data to send anymore (i.e., it repeats complete rounds).

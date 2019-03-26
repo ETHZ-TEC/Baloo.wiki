@@ -40,13 +40,15 @@ It is important to keep in mind that using this feature **nulls the guarantee** 
 > **Example (continued)**   
 When a node misses a control packet but is forced in the _Running_ state, if the control packet contained new information, this node does not know it and may start operating differently than the rest of the network...
 
-Thus, this feature should be used with care. There are two common cases where it is useful:
+Thus, this feature should be used with care. Here are some cases where it may be useful:
 - **To postpone a transition to the _Bootstrapping_ state**  
 If there is intereference (e.g., detected using [the corresponding feature](feat-interference-detect)), the user may want to leave nodes in the _Suspended_ state, even after two consecutive control packet misses.
 - **To maintain nodes in the _Running_ state**  
 If the control packet content never changes, the nodes do not _need_ to receive the control packet in order to know how to operate (since it does not change, by design of the NET layer). The reception of the control packet only serves for synchronization. 
 Similarly, if the control changes according to a static policy, nodes can recompute the control information locally.
 In such a case, it is common to use the [static control](feat-static-control) feature as well.
+- **To momentarily turn off some nodes**  
+If there are many nodes in the network, some may be redundant and can be turned off, e.g., to save energy. This is the main purpose of the [slot skipping feature](feat-slot-skipping). 
 
 ## Example
 

@@ -15,6 +15,7 @@
 - [ ] Debugging and testing
 - [ ] Extend the minimal GMW state machine
 - [ ] Extend the noise detection feature
+- [ ] Add the round-repeat example back in
 
 ## Minor priority things
 
