@@ -51,8 +51,8 @@ Unless explicitly stated otherwise, all Baloo sources are distributed under the 
 - [Contention slots](feat-contention-slots)
 - [Per-slot configuration](feat-slot-config)
 - [Static control](feat-static-control)
-- [Slot- and round-skipping](feat-slot-skipping)
-- [Slot repeat](feat-slot-repeat)
+- [Slot and round skipping](feat-slot-skipping)
+- [Slot and round repeat](feat-slot-repeat)
 
 ### Radio settings
 
