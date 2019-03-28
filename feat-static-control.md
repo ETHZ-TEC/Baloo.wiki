@@ -4,7 +4,7 @@ Describe the static control feature in Baloo.
 
 ## Description
 
-It is often the case that the [control information](Baloo-control-packet) remains always the same, or changes according to some pre-defined algorithm. This is refered to as a _static control_. In such a case, the amount of information included in the control packet can be drastically reduced, limiting the radio-on time of the control packet (i.e., saving time and energy). This is made possible by the static control feature in Baloo.
+It is often the case that the [control information](Baloo-control-packet) remains always the same, or changes according to some pre-defined algorithm. This is referred to as a _static control_. In such a case, the amount of information included in the control packet can be drastically reduced, limiting the radio-on time of the control packet (i.e., saving time and energy). This is made possible by the static control feature in Baloo.
 
 This feature is **disabled by default**.
 
