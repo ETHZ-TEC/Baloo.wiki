@@ -46,7 +46,7 @@ The `n_slots` fields has a double role. By default, the schedule is the only com
 
 The access to these 3 special bits is facilitated by a set of macros packet a pointer to a `gmw_control_t` struct as argument (see `gmw-control.h`):
 ```c
-#define GMW_CONTROL_{HAS,SET,CLEAR}_{CONFIG,SLOT_CONFIG,USER_BYTES}(c)
+#define GMW_CONTROL_{HAS,SET,CLR}_{CONFIG,SLOT_CONFIG,USER_BYTES}(c)
 ```
 
 The rest of the bits are used to encode the number of slots in the current round (from 0 to a theoretical maximum of 8191 slots).
