@@ -29,6 +29,7 @@ Unless explicitly stated otherwise, all Baloo sources are distributed under the 
 # Getting started
 - [Setting up Contiki-NG](Contiki-install)
 - [Build and run your first Baloo program](Baloo-build-and-run)
+- [Run on FlockLab](Run-on-Flocklab)
 
 # Programming with Baloo
 - [Overview of Baloo](Baloo-overview)
