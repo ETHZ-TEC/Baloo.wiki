@@ -16,7 +16,8 @@ Most examples included in the Baloo repository can be run on FlockLab. The main 
 
 The files related to FlockLab can be found under `tools/flocklab`. In particular, it contains a Makefile providing some custom rules, shortly described below
 - `flocklab_xml`  
-Produce a FlockLab XML test file including the firmware binary in the right format
+Produce a FlockLab XML test file including the firmware binary in the right format.  
+All other settings are unchanged (see `tools/flocklab/flocklab2-<TARGET>-template.xml`).
 - `flocklab_test`  
 Run `flocklab_xml` then schedule the corresponding test
 - `flocklab_fetch TESTID=<your-test-id>`  
